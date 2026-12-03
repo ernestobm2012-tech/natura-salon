@@ -457,8 +457,13 @@ async function customerModal(c) {
       birthday: fd.get('birthday') || null, marketing_ok: marketing,
       ...(marketing && !c.marketing_ok ? { marketing_ok_at: new Date().toISOString() } : {}),
     };
-    const { error } = isNew ? await db.from('customers').insert({ ...row, client_id: CID }) : await db.from('customers').update(row).eq('id', c.id);
+    const { data: saved, error } = isNew ? await db.from('customers').insert({ ...row, client_id: CID }).select('*').single() : await db.from('customers').update(row).eq('id', c.id);
     if (error) throw error.code === '23505' ? new Error('Ya hay un cliente con ese teléfono.') : error;
+    // Cliente nuevo: se le crea su tarjeta de fidelidad y se abre su ficha para enviársela.
+    if (isNew && saved && settings.loyalty?.enabled !== false) {
+      const { error: lerr } = await db.rpc('loyalty_card', { p_customer: saved.id });
+      if (!lerr) { toast('Guardado · tarjeta de fidelidad creada'); renderCustomers(); setTimeout(() => customerModal(saved), 350); return; }
+    }
     toast('Guardado'); renderCustomers();
   });
   if (!isNew) loyaltyBox(c);

@@ -95,10 +95,10 @@
         <section class="loyal" aria-label="Tarjeta de fidelidad">
           <div class="loyal-head"><img src="${esc(b.logo)}" alt=""><div><b>${esc(b.name.split(' ')[0])}</b><small>Tarjeta de fidelidad</small></div></div>
           <p class="hello">${d.customer && !d.customer.startsWith('[') ? `Hola, ${esc(d.customer)}` : 'Tu tarjeta'}</p>
-          <p class="count">${d.stamps === 0 ? `Cada visita suma un sello. Con ${d.goal}, tienes un <b>${esc(d.reward_pct)} % de descuento</b>.` : `Llevas <b>${d.stamps}</b> de ${d.goal}. ${left === 1 ? 'Solo te falta <b>1</b> para' : `Te faltan <b>${left}</b> para`} tu <b>${esc(d.reward_pct)} % de descuento</b>.`}</p>
+          <p class="count">${d.stamps === 0 ? `Cada visita suma un sello. Con ${d.goal}, tienes un <b>${esc(d.reward_pct)}&nbsp;% de descuento</b>.` : `Llevas <b>${d.stamps}</b> de ${d.goal}. ${left === 1 ? 'Solo te falta <b>1</b> para' : `Te faltan <b>${left}</b> para`} tu <b>${esc(d.reward_pct)}&nbsp;% de descuento</b>.`}</p>
           <div class="stamps">${stamps}</div>
         </section>
-        ${open.map((r) => `<section class="reward"><h2>¡Tienes un premio!</h2><p>${esc(r.pct)} % de descuento en tu próximo servicio</p><span class="rc">${esc(r.code)}</span><p class="note">Enséñalo en el salón o escríbelo al reservar en la web. Válido hasta el ${new Date(r.valid_until + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}.</p></section>`).join('')}
+        ${open.map((r) => `<section class="reward"><h2>¡Tienes un premio!</h2><p>${esc(r.pct)}&nbsp;% de descuento en tu próximo servicio</p><span class="rc">${esc(r.code)}</span><p class="note">Enséñalo en el salón o escríbelo al reservar en la web. Válido hasta el ${new Date(r.valid_until + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}.</p></section>`).join('')}
         <section class="qr"><div class="box">${qrSvg(location.href.split('#')[0])}</div><p>Enséñalo en el salón para sumar tu sello</p><div class="code">${esc(d.code)}</div></section>
         <div class="acts">
           ${d.wallet ? `<button class="gw" id="gw">${GW}<span>Guardar en Google Wallet</span></button>` : ''}

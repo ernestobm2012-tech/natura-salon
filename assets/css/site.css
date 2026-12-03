@@ -195,6 +195,7 @@ main > section { padding: clamp(72px, 10vw, 128px) var(--gutter); }
 .gallery .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; color: #fff; font: italic 400 19px/1.2 var(--serif); background: linear-gradient(transparent, rgba(30,20,14,.55)); opacity: 0; transition: opacity .3s; }
 .gallery button:hover .cap, .gallery button:focus-visible .cap { opacity: 1; }
 @media (hover: none) { .gallery .cap { opacity: 1; } }
+@media (max-width: 640px) { .gallery { columns: 2; column-gap: 10px; } .gallery button { margin-bottom: 10px; border-radius: 10px; } .gallery .cap { font-size: 15px; padding: 28px 10px 9px; } }
 .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: var(--wrap); margin: 30px auto 0; }
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--carbon); }
 .video button { all: unset; cursor: pointer; position: absolute; inset: 0; display: grid; place-items: center; }

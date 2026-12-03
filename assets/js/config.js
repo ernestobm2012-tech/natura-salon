@@ -9,8 +9,8 @@ window.SALON = {
   clientId: 'd394e699-0190-4dd0-bbc5-4da61f224610',
   name: 'Natura Salón',
   short: 'Natura',
-  address: '',
-  phone: '',
+  address: 'C/ Los Galeote, 2, Madrid',
+  phone: '910235673',
   repo: 'natura-salon',
 };
 window.SALON.reservas = `${window.SALON.supabaseUrl}/functions/v1/reservas`;

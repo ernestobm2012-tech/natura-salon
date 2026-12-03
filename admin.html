@@ -10,7 +10,7 @@
   <link rel="manifest" href="admin.webmanifest">
   <link rel="apple-touch-icon" href="assets/img/icon-192.png">
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/admin.css?v=3">
+  <link rel="stylesheet" href="assets/css/admin.css?v=4">
 </head>
 <body>
   <!-- Entrada -->
@@ -34,6 +34,7 @@
         <button data-tab="clientes">Clientes</button>
         <button data-tab="numeros" data-owner>Números</button>
         <button data-tab="cupones">Cupones y regalos</button>
+        <button data-tab="fidelidad">Fidelidad</button>
         <button data-tab="servicios" data-owner>Servicios</button>
         <button data-tab="equipo" data-owner>Equipo</button>
         <button data-tab="web" data-owner>Web</button>
@@ -66,7 +67,7 @@
         <div class="view-head">
           <h1>Clientes</h1>
           <input class="search" id="cSearch" type="search" placeholder="Buscar por nombre o teléfono">
-          <button class="btn solid" id="cNew">+ Nueva cliente</button>
+          <button class="btn solid" id="cNew">+ Nuevo cliente</button>
         </div>
         <div class="table" id="cList"></div>
       </section>
@@ -95,6 +96,27 @@
         <p class="muted">Las que se reservan en la web llegan aquí como «reservada» y te avisa el móvil. Cuando el cliente pase a pagarla, márcala como pagada (desde ese día vale un año). Cuando la usen, descuenta lo gastado.</p>
         <div class="seg" id="gFilter"><button data-g="activas" class="on">Activas</button><button data-g="todas">Todas</button></div>
         <div id="gList" style="margin-top:12px"></div>
+      </section>
+
+      <!-- Tarjeta de fidelidad -->
+      <section data-view="fidelidad" hidden>
+        <div class="view-head">
+          <h1>Tarjeta de fidelidad</h1>
+          <button class="btn solid scan-btn" id="lScan">Escanear tarjeta</button>
+        </div>
+        <p class="muted" id="lIntro"></p>
+        <div class="panel" data-owner>
+          <h2>Cómo funciona</h2>
+          <form id="lSettings" class="grid3">
+            <label class="field"><span>Sellos para el premio</span><input name="goal" type="number" min="3" max="20" required></label>
+            <label class="field"><span>Descuento del premio (%)</span><input name="reward_pct" type="number" min="5" max="100" step="5" required></label>
+            <label class="field"><span>El premio vale (meses)</span><input name="reward_months" type="number" min="1" max="24" required></label>
+            <label class="field check" style="grid-column:1/-1"><input type="checkbox" name="emails"><span>Mandar un correo al cliente cuando va por la mitad y cuando completa la tarjeta (si nos dejó su correo).</span></label>
+            <div style="grid-column:1/-1"><button class="btn solid">Guardar</button></div>
+          </form>
+        </div>
+        <input class="search" id="lSearch" type="search" placeholder="Buscar por nombre o teléfono">
+        <div class="table" id="lList"></div>
       </section>
 
       <!-- Servicios -->
@@ -161,7 +183,7 @@
               <label class="field"><span>A las cuántas semanas</span><input name="comeback_weeks" type="number" min="3" max="52"></label>
             </div>
             <label class="field"><span>Cupón para «te echamos de menos»</span><select name="comeback_coupon"></select></label>
-            <label class="field check"><input type="checkbox" name="birthday"><span><b>Felicitación de cumpleaños</b> (si sabes su fecha; se apunta en la ficha de el cliente).</span></label>
+            <label class="field check"><input type="checkbox" name="birthday"><span><b>Felicitación de cumpleaños</b> (si sabes su fecha; se apunta en la ficha del cliente).</span></label>
             <label class="field"><span>Cupón de cumpleaños</span><select name="birthday_coupon"></select></label>
             <label class="field"><span>Correo donde te llegan las respuestas</span><input name="email" type="email" placeholder="tucorreo@gmail.com"></label>
             <button class="btn solid">Guardar</button>
@@ -188,7 +210,8 @@
   <dialog class="modal" id="modal"><form method="dialog" class="modal-card" id="modalCard"></form></dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="assets/js/config.js?v=1"></script>
-  <script type="module" src="assets/js/admin.js?v=4"></script>
+  <script src="assets/js/config.js?v=2"></script>
+  <script src="assets/js/vendor/jsQR.min.js" defer></script>
+  <script type="module" src="assets/js/admin.js?v=5"></script>
 </body>
 </html>

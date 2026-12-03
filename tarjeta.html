@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F3EEE6">
+  <title>Mi tarjeta · Natura Salón</title>
+  <link rel="icon" href="assets/img/logo-160.png" type="image/png">
+  <!-- Al guardarla en la pantalla de inicio del iPhone sale con el logo y abre a pantalla completa -->
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mi tarjeta Natura">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: start center; padding: 28px 16px 48px; background: var(--cream); }
+    .wrap { width: 100%; max-width: 420px; display: grid; gap: 18px; }
+    .loyal { background: linear-gradient(160deg, var(--cafe) 0%, var(--cafe-deep) 100%); color: #F4EADF; border-radius: 26px; padding: 26px 22px 24px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .loyal::after { content: ""; position: absolute; right: -40px; top: -30px; width: 190px; height: 260px; background: url(assets/img/placeholder.svg) center/cover; opacity: .14; border-radius: 50%; mix-blend-mode: screen; pointer-events: none; }
+    .loyal-head { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+    .loyal-head img { width: 62px; height: 62px; border-radius: 50%; background: var(--sand); flex: none; }
+    .loyal-head b { display: block; font: 600 20px/1.1 var(--serif); letter-spacing: .14em; text-transform: uppercase; }
+    .loyal-head small { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #F4EADF; opacity: .95; }
+    .hello { margin: 22px 0 4px; font: italic 400 26px/1.2 var(--serif); position: relative; z-index: 1; }
+    .count { margin: 0 0 16px; font-size: 15px; opacity: .92; position: relative; z-index: 1; }
+    .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; position: relative; z-index: 1; }
+    .stamp { aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed rgba(244, 234, 223, .55); display: grid; place-items: center; font: 600 15px/1 var(--serif); color: rgba(244, 234, 223, .55); }
+    .stamp.on { background: #F4EADF; border: 0; color: var(--cafe); }
+    .stamp.on svg { width: 62%; height: 62%; }
+    .stamp.gift { border-style: solid; }
+    .stamp.gift svg { width: 55%; height: 55%; stroke: rgba(244, 234, 223, .75); }
+    .qr { background: #fff; border-radius: 22px; padding: 22px; text-align: center; box-shadow: var(--shadow); }
+    .qr .box { width: min(240px, 70vw); aspect-ratio: 1; margin: 0 auto; }
+    .qr .box svg { width: 100%; height: 100%; display: block; }
+    .qr p { margin: 12px 0 0; font-size: 14.5px; color: var(--soft); }
+    .qr .code { font: 600 15px/1 var(--sans); letter-spacing: .3em; color: var(--ink); margin-top: 8px; }
+    .reward { background: #fff; border: 2px dashed var(--caramel); border-radius: 20px; padding: 18px; text-align: center; }
+    .reward h2 { font-size: 24px; margin: 0 0 6px; }
+    .reward .rc { display: inline-block; font: 700 22px/1 var(--sans); letter-spacing: .14em; color: var(--cafe); margin: 8px 0; }
+    .reward p { margin: 4px 0; font-size: 14.5px; }
+    .acts { display: grid; gap: 10px; }
+    .acts .btn { width: 100%; justify-content: center; }
+    .gw { background: #1f1f1f; color: #fff; border-radius: 999px; padding: 13px 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 500 15.5px/1 var(--sans); border: 0; cursor: pointer; text-decoration: none; }
+    .gw svg { width: 22px; height: 22px; }
+    .howto { background: var(--paper); border-radius: 18px; padding: 14px 16px; font-size: 14.5px; line-height: 1.55; }
+    .howto b { color: var(--ink); }
+    .note { text-align: center; font-size: 13px; color: var(--soft); }
+    .err { text-align: center; padding: 40px 10px; }
+    .pulse { animation: pulse 1.1s ease 2; }
+    @keyframes pulse { 50% { transform: scale(1.18); } }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="app"><p class="note">Cargando tu tarjeta…</p></main>
+
+  <script src="assets/js/config.js?v=2"></script>
+  <script src="assets/js/vendor/qrcode.min.js"></script>
+  <script>
+  (() => {
+    const H = window.SALON, app = document.getElementById('app');
+    const token = (new URLSearchParams(location.search).get('t') || '').toLowerCase();
+    const FN = `${H.supabaseUrl}/functions/v1/fidelidad`;
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const call = async (body) => {
+      const res = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw Object.assign(new Error(data.error || 'No se ha podido cargar la tarjeta'), { status: res.status });
+      return data;
+    };
+    const LEAF = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c4.5 3 7 6.6 7 10.6A7 7 0 0 1 12 20a7 7 0 0 1-7-7.4C5 8.6 7.5 5 12 2Zm0 4.2v13.6"/><path d="M12 20v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    const GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5h4Zm0 0s1.5-5 4-5a2.5 2.5 0 0 1 0 5h-4Z"/></svg>';
+    const GW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21 7.5H3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v1.5Z"/><path fill="#34A853" d="M21 12H3V8.5h18V12Z"/><path fill="#FBBC04" d="M21 16.5H3V13h18v3.5Z"/><path fill="#EA4335" d="M3 17.5h18V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-.5Z"/></svg>';
+    let last = null;
+
+    function qrSvg(text) {
+      const q = qrcode(0, 'M'); q.addData(text); q.make();
+      return q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+    }
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+    function render(d) {
+      const b = d.business, left = d.goal - d.stamps;
+      document.title = `Mi tarjeta · ${b.name}`;
+      const stamps = Array.from({ length: d.goal }, (_, i) => {
+        if (i < d.stamps) return `<span class="stamp on${last != null && i >= last ? ' pulse' : ''}" aria-label="Sello ${i + 1}">${LEAF}</span>`;
+        if (i === d.goal - 1) return `<span class="stamp gift" aria-label="Premio">${GIFT}</span>`;
+        return `<span class="stamp" aria-label="Hueco ${i + 1}">${i + 1}</span>`;
+      }).join('');
+      const open = d.rewards.filter((r) => !r.used);
+      app.innerHTML = `
+        <section class="loyal" aria-label="Tarjeta de fidelidad">
+          <div class="loyal-head"><img src="${esc(b.logo)}" alt=""><div><b>${esc(b.name.split(' ')[0])}</b><small>Tarjeta de fidelidad</small></div></div>
+          <p class="hello">${d.customer && !d.customer.startsWith('[') ? `Hola, ${esc(d.customer)}` : 'Tu tarjeta'}</p>
+          <p class="count">${d.stamps === 0 ? `Cada visita suma un sello. Con ${d.goal}, tienes un <b>${esc(d.reward_pct)} % de descuento</b>.` : `Llevas <b>${d.stamps}</b> de ${d.goal}. ${left === 1 ? 'Solo te falta <b>1</b> para' : `Te faltan <b>${left}</b> para`} tu <b>${esc(d.reward_pct)} % de descuento</b>.`}</p>
+          <div class="stamps">${stamps}</div>
+        </section>
+        ${open.map((r) => `<section class="reward"><h2>¡Tienes un premio!</h2><p>${esc(r.pct)} % de descuento en tu próximo servicio</p><span class="rc">${esc(r.code)}</span><p class="note">Enséñalo en el salón o escríbelo al reservar en la web. Válido hasta el ${new Date(r.valid_until + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}.</p></section>`).join('')}
+        <section class="qr"><div class="box">${qrSvg(location.href.split('#')[0])}</div><p>Enséñalo en el salón para sumar tu sello</p><div class="code">${esc(d.code)}</div></section>
+        <div class="acts">
+          ${d.wallet ? `<button class="gw" id="gw">${GW}<span>Guardar en Google Wallet</span></button>` : ''}
+          ${b.site ? `<a class="btn btn-solid" href="${esc(b.site)}#reservar">Reservar cita</a>` : ''}
+        </div>
+        ${standalone ? '' : `<div class="howto">${isIOS
+          ? '<b>Guárdala en tu iPhone:</b> pulsa el botón <b>Compartir</b> (el cuadrado con la flecha) y luego <b>«Añadir a pantalla de inicio»</b>. Te quedará como una app con el logo.'
+          : `<b>Guárdala en el móvil:</b> ${d.wallet ? 'pulsa «Guardar en Google Wallet» o, si lo prefieres, ' : ''}abre el menú del navegador (los tres puntos) y elige <b>«Añadir a pantalla de inicio»</b>.`}</div>`}
+        <p class="note">${esc([b.address, b.phone && b.phone.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3')].filter(Boolean).join(' · '))}</p>`;
+      const gw = document.getElementById('gw');
+      if (gw) gw.onclick = async () => {
+        gw.disabled = true;
+        try { const r = await call({ action: 'wallet', token }); location.href = r.url; }
+        catch (e) { alert(e.message); gw.disabled = false; }
+      };
+      last = d.stamps;
+    }
+
+    async function load() {
+      if (!/^[0-9a-f]{24}$/.test(token)) { app.innerHTML = '<div class="err"><h1>Enlace no válido</h1><p>Pide en el salón que te envíen otra vez tu tarjeta.</p></div>'; return; }
+      try { render(await call({ action: 'card', token })); }
+      catch (e) { if (!app.querySelector('.loyal')) app.innerHTML = `<div class="err"><h1>Vaya…</h1><p>${esc(e.message)}</p></div>`; }
+    }
+    load();
+    // Si la tienen abierta en el salón, el sello aparece solo al escanearla.
+    setInterval(() => { if (document.visibilityState === 'visible') load(); }, 15000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+  })();
+  </script>
+</body>
+</html>

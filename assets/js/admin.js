@@ -99,6 +99,7 @@ async function loadBase() {
     db.from('services').select('*').eq('client_id', CID).order('sort').order('name'),
   ]);
   coupons = (await db.from('coupons').select('*').eq('client_id', CID).order('created_at')).data || [];
+  settings = (await db.from('site_settings').select('data').eq('client_id', CID).maybeSingle()).data?.data || {};
   team = (t.data || []).filter((m) => !m.name.startsWith('[prueba'));
   calendars = (c.data || []).filter((cal) => team.some((m) => m.id === cal.member_id && m.active));
   services = (s.data || []).filter((x) => !x.name.startsWith('[prueba'));
@@ -112,7 +113,7 @@ function showTab(name) {
   $$('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
   $$('[data-view]').forEach((v) => (v.hidden = v.dataset.view !== name));
   history.replaceState(null, '', `#${name}`);
-  ({ agenda: renderAgenda, clientes: renderCustomers, numeros: renderNumbers, cupones: renderCoupons, servicios: renderServices, equipo: renderTeam, web: renderWeb, ajustes: renderSettings })[name]();
+  ({ agenda: renderAgenda, clientes: renderCustomers, numeros: renderNumbers, cupones: renderCoupons, fidelidad: renderLoyalty, servicios: renderServices, equipo: renderTeam, web: renderWeb, ajustes: renderSettings })[name]();
 }
 $$('.tabs button').forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
 
@@ -295,6 +296,7 @@ async function eventModal(e) {
     <div class="modal-actions">
       ${isNew ? '' : '<button class="btn danger" value="delete">Anular</button>'}
       ${cust?.phone ? `<a class="btn line" target="_blank" href="${waLink(cust.phone, `¡Hola ${cust.name.split(' ')[0]}! Te escribimos de ${H.name} por tu cita del ${longDay(dayV)} a las ${timeV}.`)}">WhatsApp</a>` : ''}
+      ${!isNew && !block && e.customer_id && new Date(e.starts_at) <= new Date() && !e.no_show ? '<button type="button" class="btn line" id="evStamp" hidden>Cita hecha · sumar sello</button>' : ''}
       <div class="right"><button class="btn" value="cancel" formnovalidate>Cerrar</button><button class="btn solid" value="save">Guardar</button></div>
     </div>`, async (fd, action) => {
     if (action === 'delete') {
@@ -343,6 +345,7 @@ async function eventModal(e) {
   f.service_id.onchange = () => { const o = f.service_id.selectedOptions[0]; if (o?.dataset.d) f.minutes.value = o.dataset.d; };
   const toggleBlock = () => { const b = f.block.checked; $('.js-cust', f).hidden = b; $('.js-svc', f).hidden = b; };
   f.block.onchange = toggleBlock; toggleBlock();
+  if (e.id && e.customer_id) eventStamp(e);
   let timer;
   const suggest = $('#suggest', f);
   const lookup = () => {
@@ -381,7 +384,7 @@ function drawCustomers() {
   const list = customers.filter((c) => !q || c.name.toLowerCase().includes(q) || (digits && (c.phone || '').includes(digits)));
   $('#cList').innerHTML = list.map((c) => `<div class="row-item" data-id="${c.id}"><div>${esc(c.name)}<small>${esc(phoneFmt(c.phone))}${c.preferred_member_id ? ` · con ${esc(team.find((m) => m.id === c.preferred_member_id)?.name?.split(' ')[0] || '')}` : ''}</small></div>
     <small>${c.last_booking_at ? `última cita ${new Date(c.last_booking_at).toLocaleDateString('es-ES')}` : ''}</small></div>`).join('') ||
-    `<p class="muted" style="padding:18px">${customers.length ? 'Nadie coincide con la búsqueda.' : 'Aún no hay clientes. Se apuntan solas al reservar en la web o al darles cita aquí.'}</p>`;
+    `<p class="muted" style="padding:18px">${customers.length ? 'Nadie coincide con la búsqueda.' : 'Aún no hay clientes. Se apuntan solos al reservar en la web o al darles cita aquí.'}</p>`;
   $$('#cList [data-id]').forEach((el) => (el.onclick = () => customerModal(customers.find((c) => c.id === el.dataset.id))));
 }
 async function customerModal(c) {
@@ -396,7 +399,7 @@ async function customerModal(c) {
   const visits = history.filter((h) => new Date(h.starts_at) < new Date() && !h.no_show).length;
   const noShows = history.filter((h) => h.no_show).length;
   openModal(`
-    <h2>${isNew ? 'Nueva cliente' : esc(c.name)}</h2>
+    <h2>${isNew ? 'Nuevo cliente' : esc(c.name)}</h2>
     ${isNew ? '' : `<p class="muted" style="margin-top:-6px">${visits} ${visits === 1 ? 'visita' : 'visitas'}${noShows ? ` · ${noShows} sin venir` : ''}${c.marketing_ok ? ' · <span class="tag-ok">acepta ofertas por correo</span>' : ''}</p>`}
     <div class="grid2">
       <label class="field"><span>Nombre</span><input name="name" value="${esc(c.name || '')}" required></label>
@@ -411,6 +414,7 @@ async function customerModal(c) {
       <label class="field check" style="align-self:end"><input type="checkbox" name="marketing_ok" ${c.marketing_ok ? 'checked' : ''}><span>Me ha dicho que quiere recibir ofertas por correo</span></label>
     </div>
     <label class="field"><span>Notas (alergias, gustos…)</span><textarea name="notes" rows="2">${esc(c.notes || '')}</textarea></label>
+    ${isNew ? '' : '<div class="loyal-box" id="loyaltyBox"><p class="muted">Cargando su tarjeta de fidelidad…</p></div>'}
     ${isNew ? '' : `
     <h3 class="sub">Ficha técnica</h3>
     <div class="rec-form">
@@ -457,6 +461,7 @@ async function customerModal(c) {
     if (error) throw error.code === '23505' ? new Error('Ya hay un cliente con ese teléfono.') : error;
     toast('Guardado'); renderCustomers();
   });
+  if (!isNew) loyaltyBox(c);
   // Fotos de la ficha: almacén privado, con enlaces que caducan.
   const imgs = $$('#records img[data-photo]', card);
   if (imgs.length) {
@@ -950,7 +955,7 @@ async function renderSettings() {
 }
 
 // ---- Correos automáticos a las clientes
-const KINDS = { confirm: 'Confirmación', reminder: 'Recordatorio', review: 'Opinión en Google', comeback: 'Te echamos de menos', birthday: 'Cumpleaños', waitlist: 'Hueco liberado' };
+const KINDS = { confirm: 'Confirmación', reminder: 'Recordatorio', review: 'Opinión en Google', comeback: 'Te echamos de menos', birthday: 'Cumpleaños', waitlist: 'Hueco liberado', gift: 'Tarjeta regalo', loyalty_card: 'Tarjeta de fidelidad', loyalty_half: 'Fidelidad: mitad', loyalty_reward: 'Fidelidad: premio' };
 async function drawMessages() {
   const f = $('#msgSettings'), m = settings.messages || {};
   ['reminder', 'review', 'comeback', 'birthday'].forEach((k) => (f[k].checked = settings.messages ? m[k] !== false : false));
@@ -1016,6 +1021,217 @@ $('#pushOn').onclick = async () => {
   } catch (err) { fail(err); }
   pushState();
 };
+
+// =====================================================================
+// TARJETA DE FIDELIDAD (migración 0058 de EBM, función fidelidad)
+// Sellos por visita, QR por cliente, escáner con la cámara y premio como cupón.
+// =====================================================================
+const loyaltyCfg = () => ({ goal: 10, reward_pct: 30, reward_months: 6, emails: true, ...(settings.loyalty || {}) });
+const cardLink = (token) => new URL(`tarjeta.html?t=${token}`, settings.site_url || location.href).href;
+const firstName = (n) => String(n || '').trim().split(/\s+/)[0] || '';
+const tokenFrom = (text) => {
+  const t = String(text || '').trim();
+  try { const u = new URL(t); const v = u.searchParams.get('t'); if (v && /^[0-9a-f]{24}$/i.test(v)) return v.toLowerCase(); } catch { /* no es una dirección */ }
+  return /^[0-9a-f]{24}$/i.test(t) ? t.toLowerCase() : null;
+};
+const stampsHtml = (n, goal) => `<div class="lstamps">${Array.from({ length: goal }, (_, i) => `<span class="${i < n ? 'on' : ''}">${i < n ? '✓' : i + 1}</span>`).join('')}</div>`;
+// Textos de WhatsApp según el momento
+function loyaltyWa(r, customer) {
+  const name = firstName(customer?.name), cfg = loyaltyCfg(), link = cardLink(r.token);
+  if (r.completed) return `¡Enhorabuena${name ? `, ${name}` : ''}! Has completado tu tarjeta de fidelidad de ${H.name} 🎉 Tu premio: un ${cfg.reward_pct} % de descuento en tu próximo servicio con el código ${r.coupon_code} (válido ${cfg.reward_months} meses). Tu tarjeta: ${link}`;
+  if (r.half) return `¡Gracias por venir${name ? `, ${name}` : ''}! Ya vas por la mitad de tu tarjeta de ${H.name}: te quedan ${r.left} sellos para tu ${cfg.reward_pct} % de descuento. Tu tarjeta: ${link}`;
+  if (r.stamps != null && r.stamps > 0) return `¡Gracias por venir${name ? `, ${name}` : ''}! Ya llevas ${r.stamps} de ${r.goal || cfg.goal} sellos en tu tarjeta de ${H.name}. Tu tarjeta: ${link}`;
+  return `¡Hola${name ? ` ${name}` : ''}! Esta es tu tarjeta de fidelidad de ${H.name}: con cada visita sumas un sello y con ${cfg.goal} tienes un ${cfg.reward_pct} % de descuento. Guárdala en el móvil y enséñala cuando vengas: ${link}`;
+}
+
+$('#lScan').onclick = () => scanModal();
+$('#lSearch').oninput = () => drawLoyalty();
+let lCards = [];
+async function renderLoyalty() {
+  const { data: s } = await db.from('site_settings').select('data').eq('client_id', CID).maybeSingle();
+  settings = s?.data || settings;
+  const cfg = loyaltyCfg();
+  $('#lIntro').textContent = `Cada visita suma un sello. Con ${cfg.goal} sellos, el cliente gana un ${cfg.reward_pct} % de descuento que se crea solo como cupón. Pulsa «Escanear tarjeta» y apunta al código QR de su móvil, o suma el sello desde su ficha o desde la cita.`;
+  if (owner) {
+    const f = $('#lSettings');
+    f.goal.value = cfg.goal; f.reward_pct.value = cfg.reward_pct; f.reward_months.value = cfg.reward_months; f.emails.checked = cfg.emails !== false;
+  }
+  const { data, error } = await db.from('loyalty_cards').select('id, token, stamps, rewards, updated_at, customer_id, customers(name, phone, email)').eq('client_id', CID).order('updated_at', { ascending: false }).limit(1000);
+  if (error) return fail(error);
+  lCards = (data || []).filter((c) => !c.customers?.name?.startsWith('[prueba'));
+  drawLoyalty();
+}
+function drawLoyalty() {
+  const cfg = loyaltyCfg(), q = $('#lSearch').value.trim().toLowerCase(), digits = q.replace(/\D/g, '');
+  const list = lCards.filter((c) => !q || (c.customers?.name || '').toLowerCase().includes(q) || (digits && (c.customers?.phone || '').includes(digits)));
+  $('#lList').innerHTML = list.map((c) => `<div class="row-item" data-id="${c.id}"><div>${esc(c.customers?.name || '')}<small>${esc(phoneFmt(c.customers?.phone))}${c.rewards ? ` · ${c.rewards} ${c.rewards === 1 ? 'premio' : 'premios'}` : ''}</small></div>
+    <small><b>${c.stamps}</b> de ${cfg.goal}</small></div>`).join('') ||
+    `<p class="muted" style="padding:18px">${lCards.length ? 'Nadie coincide con la búsqueda.' : 'Aún no hay tarjetas. Se crean al sumar el primer sello o desde la ficha del cliente («Enviar su tarjeta»).'}</p>`;
+  $$('#lList [data-id]').forEach((el) => (el.onclick = async () => {
+    const c = lCards.find((x) => x.id === el.dataset.id);
+    const { data } = await db.from('customers').select('*').eq('id', c.customer_id).maybeSingle();
+    if (data) customerModal(data);
+  }));
+}
+$('#lSettings').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const { data: s } = await db.from('site_settings').select('data').eq('client_id', CID).maybeSingle();
+  const data = { ...(s?.data || {}), loyalty: { ...(s?.data?.loyalty || {}), enabled: true, goal: Number(f.goal.value), reward_pct: Number(f.reward_pct.value), reward_months: Number(f.reward_months.value), emails: f.emails.checked } };
+  const { error } = await db.from('site_settings').upsert({ client_id: CID, data });
+  if (error) return fail(error);
+  settings = data; toast('Guardado'); renderLoyalty();
+};
+
+// ---- Escáner con la cámara (BarcodeDetector si el navegador lo tiene; si no, jsQR)
+async function scanModal() {
+  openModal(`
+    <h2>Escanear tarjeta</h2>
+    <div class="scan"><video playsinline muted></video><span class="scan-frame"></span></div>
+    <p class="muted" id="scanMsg">Apunta al código QR de la tarjeta del cliente.</p>
+    <div class="grid2" style="align-items:end">
+      <label class="field"><span>O escribe el código de 8 letras de su tarjeta</span><input name="code" maxlength="8" autocomplete="off" style="text-transform:uppercase" placeholder="Ej.: 5681F40C"></label>
+      <button class="btn line" value="code">Buscar</button>
+    </div>
+    <div class="modal-actions"><div class="right"><button class="btn" value="cancel" formnovalidate>Cerrar</button></div></div>`, async (fd, action) => {
+    if (action !== 'code') return;
+    const code = String(fd.get('code') || '').trim().toLowerCase();
+    if (!/^[0-9a-f]{8}$/.test(code)) { toast('El código tiene 8 letras y números.'); return false; }
+    const { data } = await db.from('loyalty_cards').select('token').eq('client_id', CID).like('token', `${code}%`).limit(2);
+    if (!data?.length) { toast('No hay ninguna tarjeta con ese código.'); return false; }
+    stopScan(); await stampFlow({ p_token: data[0].token }); return false;
+  });
+  const video = $('video', card), msg = $('#scanMsg');
+  let stream = null, alive = true;
+  const stop = () => { alive = false; stream?.getTracks().forEach((t) => t.stop()); };
+  stopScan = stop;
+  modal.addEventListener('close', stop, { once: true });
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+  } catch {
+    msg.textContent = 'No se ha podido abrir la cámara. Dale permiso en el navegador o escribe abajo el código de la tarjeta.';
+    $('.scan', card).hidden = true; return;
+  }
+  if (!alive) return stop();
+  video.srcObject = stream;
+  await video.play().catch(() => {});
+  const detector = 'BarcodeDetector' in window ? new window.BarcodeDetector({ formats: ['qr_code'] }) : null;
+  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const tick = async () => {
+    if (!alive) return;
+    let text = null;
+    try {
+      if (detector) text = (await detector.detect(video))[0]?.rawValue || null;
+      else if (window.jsQR && video.videoWidth) {
+        const w = 480, h = Math.round((video.videoHeight / video.videoWidth) * w);
+        canvas.width = w; canvas.height = h; ctx.drawImage(video, 0, 0, w, h);
+        text = window.jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' })?.data || null;
+      }
+    } catch { /* fotograma ilegible: se prueba el siguiente */ }
+    const token = text && tokenFrom(text);
+    if (token) { if (navigator.vibrate) navigator.vibrate(80); stop(); return stampFlow({ p_token: token }); }
+    if (text) msg.textContent = 'Ese código no es una tarjeta de fidelidad de este salón.';
+    setTimeout(tick, 180);
+  };
+  tick();
+}
+let stopScan = () => {};
+
+// Suma el sello y enseña el resultado con los botones para avisar al cliente.
+async function stampFlow(args) {
+  const { data: r, error } = await db.rpc('loyalty_stamp', { p_token: null, p_customer: null, p_event: null, ...args });
+  if (error) { fail(error); return null; }
+  resultModal(r);
+  if (!$('[data-view="fidelidad"]').hidden) renderLoyalty();
+  return r;
+}
+function resultModal(r) {
+  const c = r.customer || {}, cfg = loyaltyCfg();
+  openModal(`
+    <div class="stamp-ok">
+      <div class="big">${r.completed ? '🎉' : '+1'}</div>
+      <h2>${r.completed ? `¡${esc(firstName(c.name))} ha completado la tarjeta!` : `Sello sumado a ${esc(c.name)}`}</h2>
+      ${r.completed
+        ? `<p>Su premio: <b>${esc(cfg.reward_pct)} % de descuento</b> con el código</p><p class="ccode">${esc(r.coupon_code)}</p><p class="muted">Ya está creado en «Cupones». La tarjeta vuelve a empezar desde cero.</p>`
+        : `${stampsHtml(r.stamps, r.goal)}<p>${r.left === 1 ? 'Le falta <b>1 sello</b>' : `Le faltan <b>${r.left}</b> sellos`} para su ${esc(cfg.reward_pct)} % de descuento.${r.half ? ' <b>¡Va por la mitad!</b>' : ''}</p>`}
+      ${c.email && (r.completed || r.half) && cfg.emails !== false ? '<p class="muted">Le llega también un correo avisándole.</p>' : ''}
+    </div>
+    <div class="modal-actions">
+      ${r.completed ? '' : '<button class="btn danger" value="undo">Quitar este sello</button>'}
+      ${c.phone ? `<a class="btn line" target="_blank" href="${waLink(c.phone, loyaltyWa(r, c))}">Avisar por WhatsApp</a>` : ''}
+      <div class="right"><button class="btn" value="cancel" formnovalidate>Cerrar</button><button class="btn solid" value="again">Escanear otra</button></div>
+    </div>`, async (fd, action) => {
+    if (action === 'undo') {
+      if (!confirm('¿Quitar el sello que acabas de sumar?')) return false;
+      const { error } = await db.rpc('loyalty_undo', { p_card: r.card_id });
+      if (error) throw error;
+      toast('Sello quitado');
+      if (!$('[data-view="fidelidad"]').hidden) renderLoyalty();
+      return;
+    }
+    if (action === 'again') { setTimeout(scanModal, 50); }
+  });
+}
+
+// ---- Bloque «Tarjeta de fidelidad» dentro de la ficha del cliente
+async function loyaltyBox(c) {
+  const box = $('#loyaltyBox', card);
+  if (!box) return;
+  if (settings.loyalty?.enabled === false) { box.remove(); return; }
+  const cfg = loyaltyCfg();
+  const { data: lc } = await db.from('loyalty_cards').select('id, token, stamps, rewards').eq('customer_id', c.id).maybeSingle();
+  const draw = (k) => {
+    box.innerHTML = `<h3 class="sub">Tarjeta de fidelidad</h3>
+      ${k ? `${stampsHtml(k.stamps, cfg.goal)}<p class="muted">${k.stamps} de ${cfg.goal} sellos${k.rewards ? ` · ${k.rewards} ${k.rewards === 1 ? 'premio conseguido' : 'premios conseguidos'}` : ''}</p>` : `<p class="muted">Todavía no tiene tarjeta. Se crea al sumar el primer sello o al enviársela.</p>`}
+      <div class="lacts">
+        <button type="button" class="btn solid" data-l="stamp">Sumar un sello</button>
+        ${c.phone ? '<button type="button" class="btn line" data-l="wa">Enviar su tarjeta por WhatsApp</button>' : ''}
+        ${c.email ? '<button type="button" class="btn line" data-l="mail">Enviar por correo</button>' : ''}
+        <button type="button" class="btn line" data-l="copy">Copiar enlace</button>
+        ${k ? `<a class="btn line" target="_blank" href="${esc(cardLink(k.token))}">Ver su tarjeta</a>` : ''}
+      </div>`;
+    $$('[data-l]', box).forEach((b) => (b.onclick = () => act(b.dataset.l, b)));
+  };
+  let current = lc;
+  const ensure = async () => {
+    if (current) return current;
+    const { data, error } = await db.rpc('loyalty_card', { p_customer: c.id });
+    if (error) throw error;
+    current = data; return data;
+  };
+  const act = async (what, btn) => {
+    btn.disabled = true;
+    try {
+      if (what === 'stamp') {
+        const r = await stampFlow({ p_customer: c.id });
+        if (r) current = { id: r.card_id, token: r.token, stamps: r.stamps, rewards: r.rewards };
+        return;
+      }
+      const k = await ensure();
+      if (what === 'wa') window.open(waLink(c.phone, loyaltyWa({ token: k.token, stamps: 0 }, c)), '_blank');
+      if (what === 'copy') { await navigator.clipboard.writeText(cardLink(k.token)).catch(() => prompt('Copia el enlace:', cardLink(k.token))); toast('Enlace copiado'); }
+      if (what === 'mail') {
+        const { data: { session } } = await db.auth.getSession();
+        const res = await fetch(`${H.supabaseUrl}/functions/v1/fidelidad`, { method: 'POST', headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'send', card_id: k.id }) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(out.error || 'No se ha podido enviar');
+        toast('Tarjeta enviada por correo');
+      }
+      draw(current);
+    } catch (err) { fail(err); } finally { btn.disabled = false; }
+  };
+  draw(current);
+}
+
+// ---- Botón «Cita hecha · sumar sello» en la ventana de la cita
+async function eventStamp(e) {
+  const slot = $('#evStamp', card);
+  if (!slot || settings.loyalty?.enabled === false) return;
+  const { data: done } = await db.from('loyalty_events').select('id').eq('event_id', e.id).maybeSingle();
+  if (done) { slot.outerHTML = '<span class="pill ok">Sello sumado</span>'; return; }
+  slot.hidden = false;
+  slot.onclick = async () => { slot.disabled = true; const r = await stampFlow({ p_event: e.id }); if (!r) slot.disabled = false; };
+}
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
 start();

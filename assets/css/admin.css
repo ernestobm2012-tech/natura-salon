@@ -191,3 +191,20 @@ a { color: var(--cafe); }
 @media (max-width: 600px) { .rec-form { grid-template-columns: 1fr; } }
 .tag-ok { color: var(--ok, #4F6B4A); }
 .ev.noshow { opacity: .55; text-decoration: line-through; }
+
+/* Tarjeta de fidelidad: escáner, sellos y resultado */
+.scan-btn { font-size: 16px; padding: 12px 22px; }
+.scan { position: relative; border-radius: 16px; overflow: hidden; background: #111; aspect-ratio: 1; max-height: 60vh; margin: 6px auto 10px; }
+.scan video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scan-frame { position: absolute; inset: 18%; border: 3px solid rgba(255, 255, 255, .9); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .35); }
+.lstamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 320px; margin: 10px 0 6px; }
+.lstamps span { aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed var(--line); display: grid; place-items: center; font: 600 14px/1 var(--serif); color: var(--soft); }
+.lstamps span.on { background: var(--cafe); border-color: var(--cafe); color: #fff; }
+.stamp-ok { text-align: center; padding: 6px 0 4px; }
+.stamp-ok .big { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; background: var(--blush); color: var(--cafe); display: grid; place-items: center; font: 700 30px/1 var(--serif); }
+.stamp-ok .lstamps { margin: 14px auto 8px; }
+.stamp-ok .ccode { font: 700 26px/1 var(--sans); letter-spacing: .12em; color: var(--cafe); border: 2px dashed var(--caramel); border-radius: 12px; display: inline-block; padding: 10px 18px; margin: 4px 0 10px; }
+.loyal-box { background: var(--paper); border-radius: 14px; padding: 4px 16px 14px; margin: 12px 0; }
+.loyal-box .sub { margin-top: 12px; }
+.lacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pill.ok { background: #E3EED9; color: var(--ok); }

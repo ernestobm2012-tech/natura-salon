@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3F2E20">
+  <title>Natura Salón · Panel</title>
+  <link rel="icon" href="assets/img/logo-160.png" type="image/png">
+  <link rel="manifest" href="admin.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/admin.css?v=3">
+</head>
+<body>
+  <!-- Entrada -->
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="loginForm">
+      <div class="brand"><img class="brand-logo" src="assets/img/logo-160.png" alt=""><span class="brand-rule"></span><span class="brand-words"><span>Natura Salón</span><span>Panel del salón</span></span></div>
+      <label class="field"><span>Correo</span><input name="email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>Contraseña</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" id="loginError" hidden></p>
+      <button class="btn solid wide">Entrar</button>
+      <p class="hint">¿No tienes acceso o has olvidado la contraseña? Pídeselo a quien te montó la web.</p>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <div class="app" id="app" hidden>
+    <header class="bar">
+      <div class="brand small"><img class="brand-logo" src="assets/img/logo-160.png" alt=""><span class="brand-rule"></span><span class="brand-words"><span>Panel</span><span id="who"></span></span></div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="agenda" class="on">Agenda</button>
+        <button data-tab="clientes">Clientes</button>
+        <button data-tab="numeros" data-owner>Números</button>
+        <button data-tab="cupones">Cupones y regalos</button>
+        <button data-tab="servicios" data-owner>Servicios</button>
+        <button data-tab="equipo" data-owner>Equipo</button>
+        <button data-tab="web" data-owner>Web</button>
+        <button data-tab="ajustes">Ajustes</button>
+      </nav>
+      <div class="bar-end"><a class="ghost" href="./" target="_blank">Ver web</a><button class="ghost" id="logout">Salir</button></div>
+    </header>
+
+    <main class="views">
+      <!-- Agenda -->
+      <section data-view="agenda">
+        <div class="agenda-head">
+          <div class="daynav">
+            <button class="round" id="dPrev" aria-label="Día anterior">‹</button>
+            <button class="btn line" id="dToday">Hoy</button>
+            <button class="round" id="dNext" aria-label="Día siguiente">›</button>
+            <label class="datepick"><span id="dLabel"></span><input type="date" id="dPick" aria-label="Elegir día"></label>
+          </div>
+          <div class="seg" id="aMode"><button data-mode="dia" class="on">Día</button><button data-mode="lista">Próximos días</button></div>
+          <button class="btn solid" id="aNew">+ Nueva cita</button>
+        </div>
+        <div class="stats" id="aStats"></div>
+        <div class="waitbox" id="aWait" hidden></div>
+        <div class="agenda" id="agenda"></div>
+        <div class="list" id="agendaList" hidden></div>
+      </section>
+
+      <!-- Clientes -->
+      <section data-view="clientes" hidden>
+        <div class="view-head">
+          <h1>Clientes</h1>
+          <input class="search" id="cSearch" type="search" placeholder="Buscar por nombre o teléfono">
+          <button class="btn solid" id="cNew">+ Nueva cliente</button>
+        </div>
+        <div class="table" id="cList"></div>
+      </section>
+
+      <!-- Números -->
+      <section data-view="numeros" hidden>
+        <div class="view-head">
+          <h1>Cómo va el salón</h1>
+          <div class="seg" id="nRange"><button data-r="mes" class="on">Este mes</button><button data-r="anterior">Mes pasado</button><button data-r="3m">3 meses</button><button data-r="12m">12 meses</button></div>
+        </div>
+        <div id="nBody"><p class="muted">Calculando…</p></div>
+      </section>
+
+      <!-- Cupones -->
+      <section data-view="cupones" hidden>
+        <div class="view-head">
+          <h1>Cupones de descuento</h1>
+          <button class="btn solid" id="kNew" data-owner>+ Nuevo cupón</button>
+        </div>
+        <p class="muted">Tus clientes escriben el código al reservar en la web. Puedes enseñar uno en la portada, ponerlo en los correos de cumpleaños o de «te echamos de menos» (en Ajustes) o darlo tú en mano o por Instagram.</p>
+        <div id="kList"></div>
+        <div class="view-head" style="margin-top:34px">
+          <h1>Tarjetas regalo</h1>
+          <button class="btn solid" id="gNew">+ Vender una en el salón</button>
+        </div>
+        <p class="muted">Las que se reservan en la web llegan aquí como «reservada» y te avisa el móvil. Cuando el cliente pase a pagarla, márcala como pagada (desde ese día vale un año). Cuando la usen, descuenta lo gastado.</p>
+        <div class="seg" id="gFilter"><button data-g="activas" class="on">Activas</button><button data-g="todas">Todas</button></div>
+        <div id="gList" style="margin-top:12px"></div>
+      </section>
+
+      <!-- Servicios -->
+      <section data-view="servicios" hidden>
+        <div class="view-head">
+          <h1>Servicios y precios</h1>
+          <button class="btn solid" id="sNew">+ Nuevo servicio</button>
+        </div>
+        <p class="muted">Lo que pongas aquí sale en la web al momento. Si un servicio no tiene precio, en la web no se muestra ninguno.</p>
+        <div id="sList"></div>
+      </section>
+
+      <!-- Equipo -->
+      <section data-view="equipo" hidden>
+        <div class="view-head">
+          <h1>Equipo y horarios</h1>
+          <button class="btn solid" id="tNew">+ Añadir persona</button>
+        </div>
+        <p class="muted">Cada persona tiene su propia agenda y su horario. En la web solo se ofrecen horas dentro de ese horario y que estén libres.</p>
+        <div class="cards" id="tList"></div>
+      </section>
+
+      <!-- Web -->
+      <section data-view="web" hidden>
+        <div class="view-head"><h1>Tu web</h1><a class="btn line" href="./" target="_blank">Abrir la web</a></div>
+        <div class="seg" id="wMode"><button data-w="fotos" class="on">Fotos</button><button data-w="videos">Vídeos</button><button data-w="textos">Textos y datos</button></div>
+        <div data-w-pane="fotos">
+          <div class="upload">
+            <label class="btn solid">Subir fotos<input type="file" id="wFiles" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+            <span class="muted">Se ven en «Trabajos». Puedes ponerles título y tipo, ordenarlas u ocultarlas.</span>
+          </div>
+          <div class="photos" id="wPhotos"></div>
+        </div>
+        <div data-w-pane="videos" hidden>
+          <form class="inline" id="wVideoForm">
+            <input name="url" placeholder="Enlace de YouTube (https://youtu.be/…)" required>
+            <input name="title" placeholder="Título (opcional)">
+            <button class="btn solid">Añadir vídeo</button>
+          </form>
+          <div class="photos" id="wVideos"></div>
+        </div>
+        <form data-w-pane="textos" id="wTexts" hidden></form>
+      </section>
+
+      <!-- Ajustes -->
+      <section data-view="ajustes" hidden>
+        <div class="view-head"><h1>Ajustes</h1></div>
+        <div class="panel">
+          <h2>Avisos en este móvil</h2>
+          <p class="muted">Te llega un aviso cada vez que alguien reserva o anula una cita desde la web. En iPhone, primero añade el panel a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrelo desde ahí.</p>
+          <button class="btn solid" id="pushOn">Activar avisos</button>
+          <p class="muted" id="pushState"></p>
+        </div>
+        <div class="panel" data-owner>
+          <h2>Correos a tus clientes</h2>
+          <p class="muted">Salen solos, con tu nombre, a quien dejó su correo. Las ofertas (cumpleaños y «te echamos de menos») solo a quien marcó que quiere recibirlas.</p>
+          <form id="msgSettings">
+            <label class="field check"><input type="checkbox" checked disabled><span><b>Confirmación</b> al reservar en la web, con el enlace para ver o anular la cita.</span></label>
+            <label class="field check"><input type="checkbox" name="reminder"><span><b>Recordatorio</b> el día antes de la cita (menos plantones).</span></label>
+            <label class="field check"><input type="checkbox" name="review"><span><b>Pedir opinión en Google</b> unas horas después de la cita (como mucho una vez cada 3 meses por cliente).</span></label>
+            <label class="field"><span>Enlace para dejar opinión en Google <small>(si lo dejas vacío, se abre tu ficha en Google Maps)</small></span><input name="review_url" placeholder="https://g.page/r/…/review"></label>
+            <div class="grid2">
+              <label class="field check"><input type="checkbox" name="comeback"><span><b>Te echamos de menos</b> a quien lleva tiempo sin venir.</span></label>
+              <label class="field"><span>A las cuántas semanas</span><input name="comeback_weeks" type="number" min="3" max="52"></label>
+            </div>
+            <label class="field"><span>Cupón para «te echamos de menos»</span><select name="comeback_coupon"></select></label>
+            <label class="field check"><input type="checkbox" name="birthday"><span><b>Felicitación de cumpleaños</b> (si sabes su fecha; se apunta en la ficha de el cliente).</span></label>
+            <label class="field"><span>Cupón de cumpleaños</span><select name="birthday_coupon"></select></label>
+            <label class="field"><span>Correo donde te llegan las respuestas</span><input name="email" type="email" placeholder="tucorreo@gmail.com"></label>
+            <button class="btn solid">Guardar</button>
+          </form>
+          <h3 class="sub">Últimos correos enviados</h3>
+          <div id="msgLog" class="history"></div>
+        </div>
+        <div class="panel" data-owner>
+          <h2>Reservas desde la web</h2>
+          <form id="bookSettings" class="grid2">
+            <label class="field"><span>Se puede reservar hasta (días)</span><input name="booking_days_ahead" type="number" min="7" max="180"></label>
+            <label class="field"><span>Se puede anular hasta (horas antes)</span><input name="cancel_hours" type="number" min="0" max="72"></label>
+            <button class="btn solid">Guardar</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Instalar el panel</h2>
+          <p class="muted">Añade este panel a la pantalla de inicio de tu móvil y se abrirá como una aplicación.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="modal"><form method="dialog" class="modal-card" id="modalCard"></form></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="assets/js/config.js?v=1"></script>
+  <script type="module" src="assets/js/admin.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Natura Salón · Peluquería y barbería en Madrid</title>
+  <meta name="description" content="Natura Salón, peluquería y barbería en Madrid. Reserva tu cita online.">
+  <meta name="theme-color" content="#F3EEE6">
+  <meta property="og:title" content="Natura Salón · Peluquería y barbería">
+  <meta property="og:description" content="Reserva tu cita online en Natura Salón.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ernestobm2012-tech.github.io/natura-salon/assets/img/og.jpg">
+  <link rel="icon" href="assets/img/logo-160.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="preload" href="assets/fonts/CormorantGaramond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Jost-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Natura Salón",
+    "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
+    "sameAs": ["https://www.instagram.com/naturasalonmadrid/"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="top" id="top">
+    <a class="brand" href="#inicio" aria-label="Natura Salón, inicio">
+      <img class="brand-logo" src="assets/img/logo-160.png" alt="" width="54" height="54">
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span class="brand-words"><span class="brand-name">Natura</span><span>Salón · Barbería</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#salon">El salón</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#visitanos">Visítanos</a>
+      <a class="btn btn-solid nav-cta" href="#reservar">Reservar cita</a>
+    </nav>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Menú</span></button>
+  </header>
+
+  <main id="contenido">
+    <!-- Portada -->
+    <section class="hero" id="inicio">
+      <div class="hero-text">
+        <p class="eyebrow">Peluquería &amp; Barbería · Madrid</p>
+        <h1 data-set="hero_title">Tu pelo, <em>con mimo</em> y a tu manera</h1>
+        <p class="lead" data-set="hero_text">Peluquería y barbería. Mira los huecos libres y reserva tu cita en un minuto.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#reservar">Reservar cita</a>
+          <a class="btn btn-line js-wa" href="#" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
+        </div>
+        <p class="open-now" id="openNow" aria-live="polite"></p>
+        <a class="promo js-promo" href="#reservar" hidden></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <figure class="arch"><img data-photo="local-1.jpg" alt="" fetchpriority="high"></figure>
+        <figure class="bubble"><img src="assets/img/logo-512.png" alt=""></figure>
+      </div>
+    </section>
+
+    <p class="ribbon" aria-label="Lo que hacemos">
+      <span>Peluquería</span><span>Barbería</span><span>Reserva online</span>
+    </p>
+
+    <!-- Quiénes somos -->
+    <section class="about" id="salon">
+      <figure class="about-photo"><img data-photo="local-2.jpg" alt="El salón" loading="lazy"></figure>
+      <div class="about-text">
+        <p class="eyebrow">El salón</p>
+        <h2 data-set="about_title">Peluquería y barbería en Madrid</h2>
+        <p data-set="about_text">En Natura Salón te esperamos para cuidar tu pelo y tu barba. Elige el servicio, mira los huecos libres y reserva tu cita cuando quieras.</p>
+        <div class="about-strip">
+          <img data-photo="local-3.jpg" alt="El salón" loading="lazy">
+          <img data-photo="local-4.jpg" alt="El salón" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="services" id="servicios">
+      <header class="section-head">
+        <p class="eyebrow">Servicios</p>
+        <h2>Lo que hacemos por ti</h2>
+        <p>Elige lo que te apetece y reserva en un momento. Si tienes dudas, escríbenos y te asesoramos.</p>
+      </header>
+      <div class="tabs" id="serviceTabs" role="tablist" aria-label="Tipos de servicio"></div>
+      <ul class="service-list" id="serviceList"><li class="loading">Cargando servicios…</li></ul>
+    </section>
+
+    <!-- Trabajos -->
+    <section class="work" id="trabajos">
+      <header class="section-head">
+        <p class="eyebrow">Trabajos</p>
+        <h2>Nuestros trabajos</h2>
+        <p>Algunos de los resultados que salen del salón. Hay más en <a class="js-ig" href="https://www.instagram.com/naturasalonmadrid/" target="_blank" rel="noopener">nuestro Instagram</a>.</p>
+      </header>
+      <div class="chips" id="workChips"></div>
+      <div class="gallery" id="gallery"></div>
+      <div class="videos" id="videos" hidden></div>
+    </section>
+
+    <!-- Reserva -->
+    <section class="booking" id="reservar">
+      <header class="section-head">
+        <p class="eyebrow">Reserva online</p>
+        <h2>Pide tu cita</h2>
+        <p>Ves los huecos libres de verdad y en un minuto queda apuntada. Te esperamos.</p>
+        <a class="promo js-promo" href="#reservar" hidden></a>
+      </header>
+      <div class="book-card" id="book">
+        <ol class="book-steps" aria-hidden="true">
+          <li data-step="1">Servicio</li><li data-step="2">Día y hora</li><li data-step="3">Tus datos</li>
+        </ol>
+
+        <div class="book-pane" data-pane="1">
+          <label class="field">
+            <span>¿Qué te hacemos?</span>
+            <select id="bService"><option value="">Elige un servicio</option></select>
+          </label>
+          <div class="field" id="bWhoWrap" hidden>
+            <span>¿Con quién?</span>
+            <div class="who" id="bWho"></div>
+          </div>
+          <p class="book-note" id="bServiceNote" hidden></p>
+          <div class="book-nav"><button class="btn btn-solid" id="bNext1" disabled>Ver horas libres</button></div>
+        </div>
+
+        <div class="book-pane" data-pane="2" hidden>
+          <p class="book-sum" id="bSum2"></p>
+          <div class="days-wrap">
+            <button class="days-arrow" id="bPrev" aria-label="Días anteriores">‹</button>
+            <div class="days" id="bDays" role="listbox" aria-label="Día"></div>
+            <button class="days-arrow" id="bMore" aria-label="Más días">›</button>
+          </div>
+          <div class="times" id="bTimes" aria-live="polite"></div>
+          <p class="wait-link" id="bWaitLink" hidden><button type="button" class="link" id="bWaitOpen">¿No te viene ninguna hora? Avísame si se libera un hueco este día</button></p>
+          <p class="wait-done" id="bWaitDone" hidden></p>
+          <form class="wait" id="bWait" hidden novalidate>
+            <p class="book-note" id="bWaitText"></p>
+            <div class="grid2">
+              <label class="field"><span>Nombre</span><input name="name" autocomplete="name" maxlength="80" required></label>
+              <label class="field"><span>Teléfono</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="600 000 000"></label>
+            </div>
+            <label class="field"><span>Correo <small>(te avisamos aquí)</small></span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+            <label class="hp" aria-hidden="true">Web <input name="website" tabindex="-1" autocomplete="off"></label>
+            <label class="check"><input type="checkbox" name="ok" required> <span>Acepto la <a href="privacidad.html" target="_blank">política de privacidad</a> para que me aviséis.</span></label>
+            <p class="book-error" id="bWaitError" role="alert" hidden></p>
+            <div class="book-nav"><button type="button" class="btn btn-ghost" id="bWaitClose">Cancelar</button><button class="btn btn-solid" id="bWaitSend">Avisadme</button></div>
+          </form>
+          <div class="book-nav"><button class="btn btn-ghost" data-back="1">Atrás</button><button class="btn btn-solid" id="bNext2" disabled>Continuar</button></div>
+        </div>
+
+        <form class="book-pane" data-pane="3" id="bForm" hidden novalidate>
+          <p class="book-sum" id="bSum3"></p>
+          <div class="grid2">
+            <label class="field"><span>Nombre</span><input name="name" autocomplete="name" required maxlength="80"></label>
+            <label class="field"><span>Teléfono</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="600 000 000"></label>
+          </div>
+          <label class="field"><span>Correo <small>(si quieres)</small></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+          <label class="field"><span>¿Algo que debamos saber? <small>(si quieres)</small></span><textarea name="notes" rows="2" maxlength="500" placeholder="Por ejemplo: vengo con el pelo largo, o es para una boda"></textarea></label>
+          <div class="field coupon">
+            <span>¿Tienes un código de descuento?</span>
+            <div class="coupon-row"><input name="coupon" autocomplete="off" maxlength="20" placeholder="Escríbelo aquí"><button type="button" class="btn btn-line" id="bCouponApply">Aplicar</button></div>
+            <p class="coupon-msg" id="bCouponMsg" aria-live="polite" hidden></p>
+          </div>
+          <label class="hp" aria-hidden="true">Web <input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="check"><input type="checkbox" name="ok" required> <span>He leído la <a href="privacidad.html" target="_blank">política de privacidad</a> y acepto que Natura Salón use mis datos para gestionar la cita.</span></label>
+          <label class="check"><input type="checkbox" name="marketing"> <span>Quiero recibir por correo ofertas y detalles de Natura Salón (como un regalo por mi cumpleaños). Puedo darme de baja cuando quiera.</span></label>
+          <p class="book-error" id="bError" role="alert" hidden></p>
+          <div class="book-nav"><button type="button" class="btn btn-ghost" data-back="2">Atrás</button><button class="btn btn-solid" id="bSubmit">Confirmar cita</button></div>
+        </form>
+
+        <div class="book-pane book-done" data-pane="4" hidden>
+          <p class="script big">¡Te esperamos!</p>
+          <p class="book-sum" id="bDone"></p>
+          <div class="actions">
+            <a class="btn btn-solid" id="bIcs" download="cita-natura.ics">Añadir a mi calendario</a>
+            <a class="btn btn-line" id="bManage" target="_blank">Ver o anular la cita</a>
+          </div>
+          <p class="small" id="bDoneNote">Guarda el enlace «Ver o anular la cita» por si te surge algo. Si necesitas cambiarla, avísanos.</p>
+          <button class="link" id="bAgain">Reservar otra cita</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="team" id="equipo">
+      <header class="section-head">
+        <p class="eyebrow">Equipo</p>
+        <h2>El equipo</h2>
+      </header>
+      <div class="team-grid" id="teamGrid"></div>
+    </section>
+
+    <!-- Tarjeta regalo -->
+    <section class="gift" id="regalo">
+      <div class="gift-card">
+        <p class="script">Natura</p>
+        <h2 data-set="gift_card.title">Tarjeta regalo Natura Salón</h2>
+        <p data-set="gift_card.text">¿No sabes qué regalar? Tú eliges la cantidad.</p>
+        <div class="amounts" id="giftAmounts" role="radiogroup" aria-label="Importe">
+          <button type="button" data-a="20" aria-checked="false" role="radio">20 €</button><button type="button" data-a="30" aria-checked="false" role="radio">30 €</button><button type="button" data-a="40" aria-checked="false" role="radio">40 €</button>
+        </div>
+        <p class="gift-how">Resérvala aquí y la pagas en el salón cuando vengas a recogerla.</p>
+        <button type="button" class="btn btn-line light" id="giftOpen">Reservar tarjeta regalo</button>
+        <form class="gift-form" id="giftForm" hidden novalidate>
+          <div class="grid2">
+            <label class="field"><span>Importe (€)</span><input name="amount" type="number" min="10" max="300" step="5" inputmode="numeric" required></label>
+            <label class="field"><span>¿Para quién? <small>(si quieres)</small></span><input name="recipient" maxlength="80" placeholder="Mi madre, Marta…"></label>
+          </div>
+          <label class="field"><span>Un mensaje para la tarjeta <small>(si quieres)</small></span><input name="message" maxlength="300" placeholder="¡Feliz cumpleaños!"></label>
+          <div class="grid2">
+            <label class="field"><span>Tu nombre</span><input name="name" autocomplete="name" maxlength="80" required></label>
+            <label class="field"><span>Tu teléfono</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="600 000 000"></label>
+          </div>
+          <label class="field"><span>Correo <small>(te mandamos el código)</small></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+          <label class="hp" aria-hidden="true">Web <input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="check"><input type="checkbox" name="ok" required> <span>He leído la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
+          <p class="book-error" id="giftError" role="alert" hidden></p>
+          <div class="book-nav"><button type="button" class="btn btn-ghost" id="giftClose">Cancelar</button><button class="btn btn-solid" id="giftSend">Reservar</button></div>
+        </form>
+        <div class="gift-done" id="giftDone" hidden></div>
+      </div>
+    </section>
+
+    <!-- Visítanos -->
+    <section class="visit" id="visitanos">
+      <figure class="visit-photo"><img data-photo="fachada.jpg" alt="Fachada de Natura Salón" loading="lazy"></figure>
+      <div class="visit-text">
+        <p class="eyebrow">Visítanos</p>
+        <h2>Te esperamos</h2>
+        <p class="addr" data-set="address">Madrid</p>
+        <table class="hours" id="hours" aria-label="Horario"></table>
+        <div class="actions">
+          <a class="btn btn-solid js-tel" href="#" hidden>Llamar</a>
+          <a class="btn btn-line js-map" href="#" target="_blank" rel="noopener" hidden>Cómo llegar</a>
+          <a class="btn btn-solid" href="#reservar">Reservar cita</a>
+        </div>
+        <p class="social"><a class="js-ig" href="https://www.instagram.com/naturasalonmadrid/" target="_blank" rel="noopener">@naturasalonmadrid</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="brand light" href="#inicio" aria-label="Natura Salón, inicio">
+      <img class="brand-logo" src="assets/img/logo-160.png" alt="" width="54" height="54">
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span class="brand-words"><span class="brand-name">Natura</span><span>Salón · Barbería</span></span>
+    </a>
+    <p class="js-footaddr">Natura Salón · Madrid</p>
+    <p class="foot-links"><a href="privacidad.html">Privacidad</a><a href="admin.html">Acceso del salón</a><a href="https://ebmagenciaia.es/" target="_blank" rel="noopener">Web: EBM Agencia IA</a></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Cerrar">×</button>
+    <button class="lb-prev" aria-label="Anterior">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-next" aria-label="Siguiente">›</button>
+  </div>
+
+  <script src="assets/js/config.js?v=2"></script>
+  <script src="assets/js/track.js?v=2" defer></script>
+  <script src="assets/js/site.js?v=4" defer></script>
+</body>
+</html>

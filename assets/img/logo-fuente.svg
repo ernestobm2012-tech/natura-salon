@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+<circle cx="250" cy="250" r="248" fill="#E3D9CB"/>
+<path d="M 318 112 A 112 112 0 1 0 330 330" fill="none" stroke="#6C2A14" stroke-width="2"/>
+<text x="232" y="285" text-anchor="middle" font-family="Corm" font-weight="500" font-size="200" fill="#3F2E20">N</text>
+<text x="262" y="318" text-anchor="middle" font-family="Corm" font-weight="600" font-size="215" fill="#6C2A14">S</text>
+<path d="M292 330 C 345 300, 372 220, 352 128" fill="none" stroke="#46612F" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(315.4,311.9) rotate(-14) scale(0.95)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(321.8,304.8) rotate(102) scale(0.95)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(334.2,287.1) rotate(-28) scale(0.90)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(339.1,278.1) rotate(88) scale(0.90)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(348.0,256.4) rotate(-39) scale(0.86)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(351.2,245.8) rotate(77) scale(0.86)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(356.0,223.3) rotate(-49) scale(0.81)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(357.4,211.4) rotate(67) scale(0.81)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(358.6,186.6) rotate(-58) scale(0.77)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(358.2,173.7) rotate(58) scale(0.77)"/>
+<path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(352.0,128.0) rotate(-12) scale(.75)"/>
+<text x="252" y="384" text-anchor="middle" font-family="Corm" font-weight="600" font-size="56" letter-spacing="7" fill="#3F2E20">NATURA</text>
+<text x="250" y="420" text-anchor="middle" font-family="Corm" font-weight="700" font-size="20" letter-spacing="4" fill="#3F2E20">SALÓN &amp; BARBERÍA</text>
+</svg>

@@ -16,5 +16,5 @@
 <path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(358.2,173.7) rotate(58) scale(0.77)"/>
 <path d="M0 0 C 9 -10, 9 -30, 0 -44 C -9 -30, -9 -10, 0 0 Z" fill="#46612F" transform="translate(352.0,128.0) rotate(-12) scale(.75)"/>
 <text x="252" y="384" text-anchor="middle" font-family="Corm" font-weight="600" font-size="56" letter-spacing="7" fill="#3F2E20">NATURA</text>
-<text x="250" y="420" text-anchor="middle" font-family="Corm" font-weight="700" font-size="20" letter-spacing="4" fill="#3F2E20">SALÓN &amp; BARBERÍA</text>
+<text x="250" y="410" text-anchor="middle" font-family="Corm" font-weight="700" font-size="21" letter-spacing="6" fill="#3F2E20">SALÓN</text><line x1="170" y1="423" x2="210" y2="423" stroke="#6C2A14" stroke-width="1.4"/><line x1="290" y1="423" x2="330" y2="423" stroke="#6C2A14" stroke-width="1.4"/><circle cx="250" cy="423" r="2.2" fill="#6C2A14"/><text x="250" y="447" text-anchor="middle" font-family="Corm" font-weight="700" font-size="21" letter-spacing="6" fill="#3F2E20">BARBERÍA</text>
 </svg>

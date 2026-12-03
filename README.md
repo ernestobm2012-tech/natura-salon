@@ -7,6 +7,6 @@ Web pública y panel del salón Natura Salón (Madrid, @naturasalonmadrid). Part
 - `baja.html?t=…`: baja de los correos de ofertas.
 - `admin.html`: panel del salón (agenda por persona, clientes, servicios y precios, equipo y horarios, fotos y textos de la web, cupones y tarjetas regalo, números, avisos al móvil). Entra con el usuario del panel de EBM.
 - `assets/js/config.js`: datos del proyecto (clave pública de Supabase y negocio).
-- `assets/img/logo-fuente.svg`: logo redibujado en vector (versión «Salón & Barbería»); los PNG salen de ahí.
+- `assets/img/logo-fuente.svg`: logo redibujado en vector (versión B: «Salón» y «Barbería» en dos líneas, elegida por Fer); los PNG salen de ahí.
 
 Las fuentes están dentro de la web (`assets/fonts`), sin llamadas a Google Fonts.

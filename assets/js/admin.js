@@ -949,6 +949,16 @@ $('#wTexts').onsubmit = async (e) => {
 // =====================================================================
 // AJUSTES: avisos al móvil y reservas
 // =====================================================================
+$('#pwForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target, p1 = f.p1.value, p2 = f.p2.value;
+  if (p1.length < 8) return toast('La contraseña tiene que tener al menos 8 caracteres.');
+  if (p1 !== p2) return toast('Las dos contraseñas no coinciden.');
+  if (/^(12345678|123456789|password|contraseña)$/i.test(p1)) return toast('Esa es demasiado fácil. Elige otra.');
+  const { error } = await db.auth.updateUser({ password: p1 });
+  if (error) return fail(error);
+  f.reset(); toast('Contraseña cambiada. La próxima vez entra con la nueva.');
+};
 async function renderSettings() {
   const { data } = await db.from('site_settings').select('data').eq('client_id', CID).maybeSingle();
   settings = data?.data || {};

@@ -170,6 +170,15 @@
           <button class="btn solid" id="pushOn">Activar avisos</button>
           <p class="muted" id="pushState"></p>
         </div>
+        <div class="panel">
+          <h2>Tu contraseña</h2>
+          <p class="muted">Cámbiala por una tuya. Mínimo 8 caracteres; mejor con letras y números.</p>
+          <form id="pwForm" class="grid2" style="align-items:end">
+            <label class="field"><span>Nueva contraseña</span><input name="p1" type="password" autocomplete="new-password" minlength="8" required></label>
+            <label class="field"><span>Repítela</span><input name="p2" type="password" autocomplete="new-password" minlength="8" required></label>
+            <button class="btn solid">Cambiar contraseña</button>
+          </form>
+        </div>
         <div class="panel" data-owner>
           <h2>Correos a tus clientes</h2>
           <p class="muted">Salen solos, con tu nombre, a quien dejó su correo. Las ofertas (cumpleaños y «te echamos de menos») solo a quien marcó que quiere recibirlas.</p>
@@ -212,6 +221,6 @@
 
   <script src="assets/js/config.js?v=2"></script>
   <script src="assets/js/vendor/jsQR.min.js" defer></script>
-  <script type="module" src="assets/js/admin.js?v=5"></script>
+  <script type="module" src="assets/js/admin.js?v=6"></script>
 </body>
 </html>
